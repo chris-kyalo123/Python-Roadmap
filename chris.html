@@ -1,0 +1,1038 @@
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chris Kyalo | Portfolio</title>
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <style id="app-style">
+        :root {
+            --primary: #4F46E5;
+            --secondary: #10B981;
+            --dark: #111827;
+            --light: #F9FAFB;
+            --gray: #6B7280;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        .navbar {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .btn {
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            padding: 10px 24px;
+            font-weight: 600;
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #4338CA;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+        }
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        .card {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #F9FAFB 0%, #E5E7EB 100%);
+        }
+        .typewriter {
+            border-right: 3px solid var(--primary);
+            white-space: nowrap;
+            overflow: hidden;
+            margin: 0 auto;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--primary) }
+        }
+        .skill-card {
+            height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-card .skill-info {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            right: 0;
+            background-color: rgba(79, 70, 229, 0.95);
+            color: white;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+        .skill-card:hover .skill-info {
+            bottom: 0;
+        }
+        .skill-progress {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #E5E7EB;
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-progress .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s ease;
+        }
+        .project-card {
+            cursor: pointer;
+        }
+        .project-card img {
+            transition: all 0.5s ease;
+        }
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow: auto;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-content {
+            background-color: white;
+            margin: auto;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 16px;
+            overflow: hidden;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+        .timeline {
+            position: relative;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background-color: var(--primary);
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            position: relative;
+            width: 100%;
+            padding: 0 0 3rem 0;
+        }
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: auto;
+        }
+        .timeline-dot {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            z-index: 2;
+        }
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+            .timeline-dot {
+                left: 30px;
+            }
+            .timeline-content {
+                margin-left: 60px !important;
+                width: calc(100% - 60px) !important;
+            }
+        }
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            margin: 0 8px;
+        }
+        .social-icon:hover {
+            transform: translateY(-5px) rotate(10deg);
+            background-color: #4338CA;
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+        }
+        .blog-card {
+            transition: transform 0.3s ease;
+        }
+        .blog-card:hover {
+            transform: translateY(-8px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar fixed top-0 w-full z-50 px-4 sm:px-6 lg:px-8 py-3 bg-white bg-opacity-80 shadow-sm">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold text-indigo-600">CK</a>
+            <!-- Mobile Menu Button -->
+            <div class="block md:hidden">
+                <button id="mobile-menu-button" class="text-gray-700 focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="font-medium hover:text-indigo-600 transition-colors">Home</a>
+                <a href="#about" class="font-medium hover:text-indigo-600 transition-colors">About</a>
+                <a href="#skills" class="font-medium hover:text-indigo-600 transition-colors">Skills</a>
+                <a href="#projects" class="font-medium hover:text-indigo-600 transition-colors">Projects</a>
+                <a href="#blog" class="font-medium hover:text-indigo-600 transition-colors">Blog</a>
+                <a href="#future" class="font-medium hover:text-indigo-600 transition-colors">Future</a>
+                <a href="#contact" class="font-medium hover:text-indigo-600 transition-colors">Contact</a>
+            </div>
+        </div>
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden w-full mt-3 bg-white bg-opacity-95 py-4 px-4">
+            <div class="flex flex-col space-y-3">
+                <a href="#home" class="font-medium hover:text-indigo-600 transition-colors py-2">Home</a>
+                <a href="#about" class="font-medium hover:text-indigo-600 transition-colors py-2">About</a>
+                <a href="#skills" class="font-medium hover:text-indigo-600 transition-colors py-2">Skills</a>
+                <a href="#projects" class="font-medium hover:text-indigo-600 transition-colors py-2">Projects</a>
+                <a href="#blog" class="font-medium hover:text-indigo-600 transition-colors py-2">Blog</a>
+                <a href="#future" class="font-medium hover:text-indigo-600 transition-colors py-2">Future</a>
+                <a href="#contact" class="font-medium hover:text-indigo-600 transition-colors py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section id="home" class="hero flex items-center">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="flex flex-col-reverse md:flex-row items-center">
+                <div class="md:w-1/2 mt-8 md:mt-0" data-aos="fade-right">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-4">
+                        <span class="text-gray-800">Hi, I'm</span> 
+                        <span class="text-indigo-600">Chris Kyalo</span>
+                    </h1>
+                    <h2 class="text-2xl sm:text-3xl text-gray-600 font-bold mb-4">Future Cybersecurity & Software Developer</h2>
+                    <div class="h-12">
+                        <p id="typewriter" class="typewriter text-xl text-gray-500 mb-8">Turning complex problems into elegant solutions</p>
+                    </div>
+                    <div class="flex flex-wrap gap-4 mt-8">
+                        <a href="#projects" class="btn btn-primary">View My Work</a>
+                        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center" data-aos="fade-left">
+                    <img src="https://cdn.pixabay.com/photo/2016/11/29/09/38/adult-1868750_960_720.jpg" alt="Chris Kyalo" class="w-64 h-64 object-cover rounded-full shadow-lg border-4 border-white">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-16" data-aos="fade-up">About Me</h2>
+            <div class="tabs flex justify-center mb-8" data-aos="fade-up">
+                <button class="tab-button active px-6 py-3 font-medium" data-tab="background">Background</button>
+                <button class="tab-button px-6 py-3 font-medium" data-tab="education">Education</button>
+                <button class="tab-button px-6 py-3 font-medium" data-tab="leadership">Leadership</button>
+            </div>
+            <div class="tab-content" id="background" data-aos="fade-up" data-aos-delay="100">
+                <div class="max-w-3xl mx-auto">
+                    <div class="card p-8">
+                        <h3 class="text-2xl font-bold mb-4">My Journey</h3>
+                        <p class="text-gray-600 mb-4">
+                            I'm Chris Kyalo, a passionate Mathematics and Computer Science student with a keen interest in cybersecurity and software development. My journey began with a fascination for how technology can solve complex problems, which led me to pursue a dual degree.
+                        </p>
+                        <p class="text-gray-600 mb-4">
+                            I believe in the power of combining mathematical principles with computer science to create secure, efficient, and elegant solutions. This interdisciplinary approach has shaped my perspective and drives my work in both academic projects and personal endeavors.
+                        </p>
+                        <p class="text-gray-600">
+                            When I'm not coding or solving mathematical problems, I enjoy sharing knowledge about cybersecurity awareness through my daily posts, helping people stay safe online in an increasingly connected world.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-content hidden" id="education" data-aos="fade-up" data-aos-delay="100">
+                <div class="max-w-3xl mx-auto">
+                    <div class="card p-8">
+                        <h3 class="text-2xl font-bold mb-4">Academic Background</h3>
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="text-xl font-semibold text-indigo-600">Multimedia University of Kenya</h4>
+                                <span class="text-sm font-medium bg-indigo-100 text-indigo-800 py-1 px-3 rounded-full">2023 - 2027</span>
+                            </div>
+                            <p class="text-gray-700 font-medium">BSc. Mathematics & Computer Science</p>
+                            <p class="text-gray-600 mt-2">Focusing on advanced mathematical concepts, algorithm design, data structures, cybersecurity fundamentals, and software engineering principles.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-semibold mb-2">Relevant Coursework:</h4>
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                <li class="text-gray-600"><i class="fas fa-check-circle text-green-500 mr-2"></i>Advanced Algorithms</li>
+                                <li class="text-gray-600"><i class="fas fa-check-circle text-green-500 mr-2"></i>Network Security</li>
+                                <li class="text-gray-600"><i class="fas fa-check-circle text-green-500 mr-2"></i>Database Management Systems</li>
+                                <li class="text-gray-600"><i class="fas fa-check-circle text-green-500 mr-2"></i>Number Theory</li>
+                                <li class="text-gray-600"><i class="fas fa-check-circle text-green-500 mr-2"></i>Data Structures</li>
+                                <li class="text-gray-600"><i class="fas fa-check-circle text-green-500 mr-2"></i>Probability & Statistics</li>
+                                <li class="text-gray-600"><i class="fas fa-check-circle text-green-500 mr-2"></i>Web Application Development</li>
+                                <li class="text-gray-600"><i class="fas fa-check-circle text-green-500 mr-2"></i>Cryptography Fundamentals</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-content hidden" id="leadership" data-aos="fade-up" data-aos-delay="100">
+                <div class="max-w-3xl mx-auto">
+                    <div class="card p-8">
+                        <h3 class="text-2xl font-bold mb-4">Leadership Experience</h3>
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="text-xl font-semibold text-indigo-600">Cybersecurity Awareness Ambassador</h4>
+                                <span class="text-sm font-medium bg-indigo-100 text-indigo-800 py-1 px-3 rounded-full">2024 - Present</span>
+                            </div>
+                            <p class="text-gray-600 mt-2">Leading daily cybersecurity awareness campaigns on social media platforms to educate peers and the community about online safety, scam prevention, and best security practices.</p>
+                        </div>
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="text-xl font-semibold text-indigo-600">Student Mentor</h4>
+                                <span class="text-sm font-medium bg-indigo-100 text-indigo-800 py-1 px-3 rounded-full">2023 - Present</span>
+                            </div>
+                            <p class="text-gray-600 mt-2">Guiding first-year students through academic challenges in Mathematics and Computer Science coursework, organizing study groups, and fostering collaborative learning environments.</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="text-xl font-semibold text-indigo-600">Project Team Lead</h4>
+                                <span class="text-sm font-medium bg-indigo-100 text-indigo-800 py-1 px-3 rounded-full">2024</span>
+                            </div>
+                            <p class="text-gray-600 mt-2">Led a team of four students in developing a Hospital Management System, coordinating tasks, setting timelines, and ensuring project milestones were met on schedule.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Skills Section -->
+    <section id="skills" class="py-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-16" data-aos="fade-up">Technical Skills</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Java Skill -->
+                <div class="card skill-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="p-6 text-center">
+                        <i class="fab fa-java text-5xl text-indigo-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-3">Java</h3>
+                        <div class="skill-progress">
+                            <div class="progress-bar" data-width="85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-info">
+                        <h4 class="font-medium mb-2">Project Experience:</h4>
+                        <p class="text-sm mb-2">- Hospital Management System</p>
+                        <p class="text-sm">- Data Structure Implementations</p>
+                    </div>
+                </div>
+                <!-- Python Skill -->
+                <div class="card skill-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="p-6 text-center">
+                        <i class="fab fa-python text-5xl text-indigo-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-3">Python</h3>
+                        <div class="skill-progress">
+                            <div class="progress-bar" data-width="80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-info">
+                        <h4 class="font-medium mb-2">Project Experience:</h4>
+                        <p class="text-sm mb-2">- Data Analysis Applications</p>
+                        <p class="text-sm">- Number Theory Problem Solver</p>
+                    </div>
+                </div>
+                <!-- JavaScript Skill -->
+                <div class="card skill-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="p-6 text-center">
+                        <i class="fab fa-js-square text-5xl text-indigo-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-3">JavaScript</h3>
+                        <div class="skill-progress">
+                            <div class="progress-bar" data-width="75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-info">
+                        <h4 class="font-medium mb-2">Project Experience:</h4>
+                        <p class="text-sm mb-2">- Interactive Web Applications</p>
+                        <p class="text-sm">- Portfolio Website Development</p>
+                    </div>
+                </div>
+                <!-- MySQL Skill -->
+                <div class="card skill-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="p-6 text-center">
+                        <i class="fas fa-database text-5xl text-indigo-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-3">MySQL</h3>
+                        <div class="skill-progress">
+                            <div class="progress-bar" data-width="80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-info">
+                        <h4 class="font-medium mb-2">Project Experience:</h4>
+                        <p class="text-sm mb-2">- Hospital Management Database</p>
+                        <p class="text-sm">- Student Records System</p>
+                    </div>
+                </div>
+                <!-- Cybersecurity Skill -->
+                <div class="card skill-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="p-6 text-center">
+                        <i class="fas fa-shield-alt text-5xl text-indigo-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-3">Cybersecurity</h3>
+                        <div class="skill-progress">
+                            <div class="progress-bar" data-width="70%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-info">
+                        <h4 class="font-medium mb-2">Knowledge Areas:</h4>
+                        <p class="text-sm mb-2">- Network Security Fundamentals</p>
+                        <p class="text-sm">- Cryptography Basics</p>
+                    </div>
+                </div>
+                <!-- Web Development Skill -->
+                <div class="card skill-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="p-6 text-center">
+                        <i class="fas fa-code text-5xl text-indigo-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-3">Web Development</h3>
+                        <div class="skill-progress">
+                            <div class="progress-bar" data-width="75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-info">
+                        <h4 class="font-medium mb-2">Technologies:</h4>
+                        <p class="text-sm mb-2">- HTML, CSS, JavaScript</p>
+                        <p class="text-sm">- Responsive Design</p>
+                    </div>
+                </div>
+                <!-- Data Analysis Skill -->
+                <div class="card skill-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="p-6 text-center">
+                        <i class="fas fa-chart-bar text-5xl text-indigo-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-3">Data Analysis</h3>
+                        <div class="skill-progress">
+                            <div class="progress-bar" data-width="65%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-info">
+                        <h4 class="font-medium mb-2">Tools & Methods:</h4>
+                        <p class="text-sm mb-2">- Python (Pandas, NumPy)</p>
+                        <p class="text-sm">- Statistical Analysis</p>
+                    </div>
+                </div>
+                <!-- Mathematics Skill -->
+                <div class="card skill-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="p-6 text-center">
+                        <i class="fas fa-square-root-alt text-5xl text-indigo-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-3">Mathematics</h3>
+                        <div class="skill-progress">
+                            <div class="progress-bar" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-info">
+                        <h4 class="font-medium mb-2">Focus Areas:</h4>
+                        <p class="text-sm mb-2">- Number Theory</p>
+                        <p class="text-sm">- Probability & Statistics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-16" data-aos="fade-up">Featured Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Hospital Management System Project -->
+                <div class="card project-card" data-project="hospital" data-aos="fade-up" data-aos-delay="100">
+                    <div class="overflow-hidden">
+                        <img src="https://cdn.pixabay.com/photo/2020/04/19/08/17/technology-5062786_960_720.jpg" alt="Hospital Management System" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Hospital Management System</h3>
+                        <p class="text-gray-600 mb-4">A comprehensive database system to manage hospital operations, patient records, and staff information.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded">MySQL</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded">Java</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded">JDBC</span>
+                        </div>
+                        <button class="text-indigo-600 font-medium hover:underline flex items-center">
+                            View Project <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- Number Theory Problem Solver -->
+                <div class="card project-card" data-project="number-theory" data-aos="fade-up" data-aos-delay="200">
+                    <div class="overflow-hidden">
+                        <img src="https://cdn.pixabay.com/photo/2015/11/15/07/47/geometry-1044090_960_720.jpg" alt="Number Theory Problem Solver" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Number Theory Solver</h3>
+                        <p class="text-gray-600 mb-4">An application that solves complex number theory problems and visualizes mathematical concepts.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded">Python</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded">NumPy</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded">Matplotlib</span>
+                        </div>
+                        <button class="text-indigo-600 font-medium hover:underline flex items-center">
+                            View Project <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- Probability & Statistics Toolkit -->
+                <div class="card project-card" data-project="statistics" data-aos="fade-up" data-aos-delay="300">
+                    <div class="overflow-hidden">
+                        <img src="https://cdn.pixabay.com/photo/2017/05/11/11/15/business-2303851_960_720.jpg" alt="Probability & Statistics Toolkit" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Statistics Toolkit</h3>
+                        <p class="text-gray-600 mb-4">A comprehensive toolkit for statistical analysis, probability calculations, and data visualization.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded">Python</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded">Pandas</span>
+                            <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-0.5 rounded">Seaborn</span>
+                        </div>
+                        <button class="text-indigo-600 font-medium hover:underline flex items-center">
+                            View Project <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Project Modals -->
+    <!-- Hospital Management System Modal -->
+    <div id="hospital-modal" class="modal">
+        <div class="modal-content max-w-4xl">
+            <div class="relative">
+                <button class="modal-close absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-xl z-10">
+                    <i class="fas fa-times"></i>
+                </button>
+                <img src="https://cdn.pixabay.com/photo/2020/04/19/08/17/technology-5062786_960_720.jpg" alt="Hospital Management System" class="w-full h-64 object-cover">
+            </div>
+            <div class="p-8">
+                <h2 class="text-2xl font-bold mb-4">Hospital Management System</h2>
+                <p class="text-gray-600 mb-6">
+                    A comprehensive database management system designed to streamline hospital operations, patient record management, staff scheduling, and inventory control. This system provides a user-friendly interface for hospital administrators and staff to efficiently manage day-to-day operations.
+                </p>
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold mb-2">Features:</h3>
+                    <ul class="list-disc pl-6 text-gray-600">
+                        <li>Patient registration and medical history tracking</li>
+                        <li>Doctor scheduling and appointment management</li>
+                        <li>Medication and inventory management</li>
+                        <li>Billing and payment processing</li>
+                        <li>Staff management and scheduling</li>
+                        <li>Reporting and analytics dashboard</li>
+                    </ul>
+                </div>
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold mb-2">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded">MySQL</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded">Java</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded">JDBC</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded">Swing UI</span>
+                    </div>
+                </div>
+                <div class="flex justify-end">
+                    <a href="javascript:void(0)" class="btn btn-primary mr-4">View Code</a>
+                    <a href="javascript:void(0)" class="btn btn-secondary">Live Demo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Number Theory Project Modal -->
+    <div id="number-theory-modal" class="modal">
+        <div class="modal-content max-w-4xl">
+            <div class="relative">
+                <button class="modal-close absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-xl z-10">
+                    <i class="fas fa-times"></i>
+                </button>
+                <img src="https://cdn.pixabay.com/photo/2015/11/15/07/47/geometry-1044090_960_720.jpg" alt="Number Theory Problem Solver" class="w-full h-64 object-cover">
+            </div>
+            <div class="p-8">
+                <h2 class="text-2xl font-bold mb-4">Number Theory Problem Solver</h2>
+                <p class="text-gray-600 mb-6">
+                    An application that leverages mathematical algorithms to solve complex number theory problems and provides visual representations of mathematical concepts. This tool is designed for students and educators to better understand abstract number theory principles.
+                </p>
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold mb-2">Features:</h3>
+                    <ul class="list-disc pl-6 text-gray-600">
+                        <li>Prime number generation and primality testing</li>
+                        <li>Greatest Common Divisor (GCD) and Least Common Multiple (LCM) calculator</li>
+                        <li>Modular arithmetic operations</li>
+                        <li>Visualization of number patterns and sequences</li>
+                        <li>Diophantine equation solver</li>
+                        <li>Interactive tutorials on number theory concepts</li>
+                    </ul>
+                </div>
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold mb-2">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded">Python</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded">NumPy</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded">Matplotlib</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded">SymPy</span>
+                    </div>
+                </div>
+                <div class="flex justify-end">
+                    <a href="javascript:void(0)" class="btn btn-primary mr-4">View Code</a>
+                    <a href="javascript:void(0)" class="btn btn-secondary">Live Demo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Statistics Project Modal -->
+    <div id="statistics-modal" class="modal">
+        <div class="modal-content max-w-4xl">
+            <div class="relative">
+                <button class="modal-close absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-xl z-10">
+                    <i class="fas fa-times"></i>
+                </button>
+                <img src="https://cdn.pixabay.com/photo/2017/05/11/11/15/business-2303851_960_720.jpg" alt="Statistics Toolkit" class="w-full h-64 object-cover">
+            </div>
+            <div class="p-8">
+                <h2 class="text-2xl font-bold mb-4">Probability & Statistics Toolkit</h2>
+                <p class="text-gray-600 mb-6">
+                    A comprehensive toolkit for statistical analysis, probability calculations, and data visualization. This application helps users analyze datasets, perform statistical tests, and create visual representations of data for better understanding and presentation.
+                </p>
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold mb-2">Features:</h3>
+                    <ul class="list-disc pl-6 text-gray-600">
+                        <li>Descriptive statistics calculations (mean, median, mode, standard deviation)</li>
+                        <li>Probability distribution calculations (normal, binomial, Poisson)</li>
+                        <li>Hypothesis testing and confidence intervals</li>
+                        <li>Correlation and regression analysis</li>
+                        <li>Interactive data visualization (histograms, box plots, scatter plots)</li>
+                        <li>Data import/export functionality (CSV, Excel)</li>
+                    </ul>
+                </div>
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold mb-2">Technologies Used:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded">Python</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded">Pandas</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded">Seaborn</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded">SciPy</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-sm font-medium px-3 py-1 rounded">Matplotlib</span>
+                    </div>
+                </div>
+                <div class="flex justify-end">
+                    <a href="javascript:void(0)" class="btn btn-primary mr-4">View Code</a>
+                    <a href="javascript:void(0)" class="btn btn-secondary">Live Demo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Blog Section -->
+    <section id="blog" class="py-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-16" data-aos="fade-up">Cybersecurity Blog</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog Post 1 -->
+                <div class="card blog-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">May 15, 2025</span>
+                            <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded">Scam Alert</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Recognizing Phishing Attempts in Your Email</h3>
+                        <p class="text-gray-600 mb-4">Learn how to identify sophisticated phishing emails that target your personal information and financial data...</p>
+                        <a href="javascript:void(0)" class="text-indigo-600 font-medium hover:underline flex items-center">
+                            Read More <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- Blog Post 2 -->
+                <div class="card blog-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">May 10, 2025</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">Security Tips</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Securing Your Smart Home Devices from Hackers</h3>
+                        <p class="text-gray-600 mb-4">Smart home devices offer convenience but can be a security risk. Here's how to protect your connected home...</p>
+                        <a href="javascript:void(0)" class="text-indigo-600 font-medium hover:underline flex items-center">
+                            Read More <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- Blog Post 3 -->
+                <div class="card blog-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">May 5, 2025</span>
+                            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">Best Practices</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Password Management: Beyond the Basics</h3>
+                        <p class="text-gray-600 mb-4">Password managers, two-factor authentication, and other advanced techniques to keep your accounts secure...</p>
+                        <a href="javascript:void(0)" class="text-indigo-600 font-medium hover:underline flex items-center">
+                            Read More <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12" data-aos="fade-up">
+                <a href="javascript:void(0)" class="btn btn-secondary">View All Posts</a>
+            </div>
+        </div>
+    </section>
+    <!-- Future Goals Section -->
+    <section id="future" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-16" data-aos="fade-up">Future Goals</h2>
+            <div class="timeline max-w-5xl mx-auto">
+                <!-- 2025 -->
+                <div class="timeline-item" data-aos="fade-up">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card p-6 w-5/6 md:w-5/12">
+                        <h3 class="text-2xl font-bold text-indigo-600 mb-2">2025</h3>
+                        <h4 class="text-xl font-semibold mb-3">Foundation Building</h4>
+                        <p class="text-gray-600">Complete core coursework in advanced algorithms, data structures, and network security fundamentals. Begin contributing to open-source security projects.</p>
+                    </div>
+                </div>
+                <!-- 2026 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card p-6 w-5/6 md:w-5/12">
+                        <h3 class="text-2xl font-bold text-indigo-600 mb-2">2026</h3>
+                        <h4 class="text-xl font-semibold mb-3">Specialization & Certification</h4>
+                        <p class="text-gray-600">Obtain industry-recognized cybersecurity certifications. Complete specialized coursework in cryptography and secure software development. Start internship in cybersecurity.</p>
+                    </div>
+                </div>
+                <!-- 2027 -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card p-6 w-5/6 md:w-5/12">
+                        <h3 class="text-2xl font-bold text-indigo-600 mb-2">2027</h3>
+                        <h4 class="text-xl font-semibold mb-3">Graduation & Market Readiness</h4>
+                        <p class="text-gray-600">Graduate with BSc in Mathematics & Computer Science. Complete capstone project in cybersecurity. Build professional portfolio showcasing software development and security skills.</p>
+                    </div>
+                </div>
+                <!-- Beyond -->
+                <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content card p-6 w-5/6 md:w-5/12">
+                        <h3 class="text-2xl font-bold text-indigo-600 mb-2">Beyond</h3>
+                        <h4 class="text-xl font-semibold mb-3">Career & Continuous Learning</h4>
+                        <p class="text-gray-600">Secure a position as a cybersecurity analyst or software developer. Pursue advanced certifications and stay current with emerging technologies and threats in the cybersecurity landscape.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-16" data-aos="fade-up">Get In Touch</h2>
+            <div class="flex flex-col md:flex-row gap-8 max-w-5xl mx-auto">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <div class="card p-8 h-full">
+                        <h3 class="text-2xl font-bold mb-6">Contact Form</h3>
+                        <form id="contact-form">
+                            <div class="mb-6">
+                                <label for="name" class="block text-gray-700 font-medium mb-2">Name</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                            </div>
+                            <div class="mb-6">
+                                <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                            </div>
+                            <div class="mb-6">
+                                <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+                                <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-full">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <div class="card p-8 h-full">
+                        <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                        <p class="text-gray-600 mb-8">Feel free to reach out to me through any of these channels. I'm always open to discussing new projects, opportunities, or just having a chat about technology and cybersecurity.</p>
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope text-indigo-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-500">Email</h4>
+                                <p class="text-lg font-medium">chriskyalo926@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center mr-4">
+                                <i class="fas fa-phone-alt text-indigo-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-500">Phone</h4>
+                                <p class="text-lg font-medium">+254 705 192465</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-indigo-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-500">Location</h4>
+                                <p class="text-lg font-medium">Nairobi, Kenya</p>
+                            </div>
+                        </div>
+                        <div class="mt-10">
+                            <h4 class="text-xl font-semibold mb-4">Connect With Me</h4>
+                            <div class="flex">
+                                <a href="https://www.linkedin.com/in/mutisya-kyalo-6376152b4?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-icon">
+    <i class="fab fa-linkedin-in"></i>
+</a>
+<a href="https://github.com/chris-kyalo123" target="_blank" class="social-icon">
+    <i class="fab fa-github"></i>
+</a>
+<a href="https://www.facebook.com/share/1MeNrAj3sY/" target="_blank" class="social-icon">
+    <i class="fab fa-facebook-f"></i>
+</a>
+<a href="https://x.com/COnlinecyb48560?t=git_Oed-hSN7mgsEAKliqQ&s=09" target="_blank" class="social-icon">
+    <i class="fab fa-twitter"></i>
+</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="text-2xl font-bold mb-2">Chris Kyalo</h2>
+                    <p class="text-gray-400">Future Cybersecurity & Software Developer</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="#home" class="text-gray-400 hover:text-white transition-colors">Home</a>
+                    <a href="#about" class="text-gray-400 hover:text-white transition-colors">About</a>
+                    <a href="#skills" class="text-gray-400 hover:text-white transition-colors">Skills</a>
+                    <a href="#projects" class="text-gray-400 hover:text-white transition-colors">Projects</a>
+                    <a href="#blog" class="text-gray-400 hover:text-white transition-colors">Blog</a>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a>
+                </div>
+            </div>
+            <hr class="border-gray-800 my-8">
+            <div class="text-center">
+                <p class="text-gray-400">&copy; 2025 Chris Kyalo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Success Message Toast -->
+    <div id="success-toast" class="hidden fixed bottom-4 right-4 bg-green-500 text-white py-3 px-6 rounded-lg shadow-lg flex items-center z-50">
+        <i class="fas fa-check-circle mr-3"></i>
+        <span>Message sent successfully!</span>
+    </div>
+    <!-- AOS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script id="app-script">
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out',
+            once: true
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // Tab switching in About section
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons and contents
+                    document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+
+                    // Add active class to clicked button
+                    button.classList.add('active');
+
+                    // Show corresponding content
+                    const tabId = button.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.remove('hidden');
+                });
+            });
+
+            // Project modals
+            const projectCards = document.querySelectorAll('.project-card');
+            projectCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const projectId = card.getAttribute('data-project');
+                    const modal = document.getElementById(projectId + '-modal');
+                    if (modal) {
+                        modal.classList.add('show');
+                        document.body.style.overflow = 'hidden'; // prevent background scroll
+                    }
+                });
+            });
+
+            // Close modals
+            const closeButtons = document.querySelectorAll('.modal-close');
+            closeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const modal = button.closest('.modal');
+                    if (modal) {
+                        modal.classList.remove('show');
+                        document.body.style.overflow = ''; // restore scroll
+                    }
+                });
+            });
+
+            // Close modal when clicking outside content
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.remove('show');
+                        document.body.style.overflow = '';
+                    }
+                });
+            });
+
+            // Animate skill progress bars when in view
+            const animateSkills = () => {
+                const progressBars = document.querySelectorAll('.progress-bar');
+                progressBars.forEach(bar => {
+                    const width = bar.getAttribute('data-width');
+                    bar.style.width = width;
+                });
+            };
+
+            // Trigger skill animation on scroll into view (simple approach)
+            const skillsSection = document.getElementById('skills');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateSkills();
+                        observer.disconnect(); // run once
+                    }
+                });
+            }, { threshold: 0.5 });
+            if (skillsSection) observer.observe(skillsSection);
+
+            // Contact form submission
+            const contactForm = document.getElementById('contact-form');
+            const successToast = document.getElementById('success-toast');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // In a real app, you'd send data to a server here
+                    // For demo, just show success
+                    successToast.classList.remove('hidden');
+                    contactForm.reset();
+
+                    // Hide toast after 3 seconds
+                    setTimeout(() => {
+                        successToast.classList.add('hidden');
+                    }, 3000);
+                });
+            }
+
+            // Smooth scroll for anchor links (optional, since html has scroll-behavior: smooth)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: target.offsetTop - 80, // account for fixed navbar
+                            behavior: 'smooth'
+                        });
+                        // Close mobile menu if open
+                        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
